@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://fsbuj2csg8q1"]
+
+[ext_resource type="PackedScene" uid="uid://weqb6fo3cslx" path="res://game/components/background/background.tscn" id="1_yr0xj"]
+[ext_resource type="PackedScene" uid="uid://blnqge37uf06w" path="res://game/components/player_2d/player_2d.tscn" id="2_s4mkk"]
+[ext_resource type="PackedScene" uid="uid://cwx65h1sirdb1" path="res://test_support/test_player_controller_2d/test_player_controller_2d.tscn" id="3_gqtas"]
+[ext_resource type="PackedScene" uid="uid://bhtq3ssctkgct" path="res://game/components/coin/coin.tscn" id="4_nqy5y"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_7n3mp"]
+vertices = PackedVector2Array(1910, 1070, 10, 1070, 10, 10, 1910, 10)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-30, -41, 1957, -31, 1963, 1128, -51, 1124)])
+baking_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="TestPlayer" type="Node2D"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_7n3mp")
+
+[node name="Background" parent="." instance=ExtResource("1_yr0xj")]
+
+[node name="Player2D" parent="." instance=ExtResource("2_s4mkk")]
+position = Vector2(941, 552)
+
+[node name="TestPlayerController2D" parent="Player2D" instance=ExtResource("3_gqtas")]
+
+[node name="Coin" parent="." instance=ExtResource("4_nqy5y")]
+position = Vector2(344, 228)

@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3 uid="uid://vhoqqxvb0x2e"]
+
+[ext_resource type="PackedScene" uid="uid://cc6i4eii4thwu" path="res://test_support/test_lab/test_lab.tscn" id="1_yj1fw"]
+[ext_resource type="PackedScene" uid="uid://dxvnxvqnwvbxs" path="res://game/components/doggo/doggo.tscn" id="2_7y440"]
+[ext_resource type="PackedScene" uid="uid://cpqlgyyvht2q1" path="res://test_support/test_area/test_area.tscn" id="3_7y440"]
+[ext_resource type="PackedScene" uid="uid://di0lsfhe27r0f" path="res://game/components/wall/wall.tscn" id="4_binus"]
+[ext_resource type="PackedScene" uid="uid://byosvo2hx7df8" path="res://game/components/player_pawn/player_pawn.tscn" id="5_rjwi6"]
+[ext_resource type="PackedScene" uid="uid://c8su35f66ctid" path="res://test_support/test_player_controller/test_player_controller.tscn" id="6_raowg"]
+
+[sub_resource type="Curve3D" id="Curve3D_yj1fw"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.0325642, 0, -4.01365, 0, 0, 0, 0, 0, 0, 8.01102, 0, -4.04622, 0, 0, 0, 0, 0, 0, 7.97845, 0, -8.01916, 0, 0, 0, 0, 0, 0, 0, 0, -8.05173),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="TestDoggo" type="Node3D"]
+
+[node name="TestLab" parent="." instance=ExtResource("1_yj1fw")]
+
+[node name="Doggo" parent="." node_paths=PackedStringArray("path") instance=ExtResource("2_7y440")]
+path = NodePath("../Path3D")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.673687, 0.371159, -0.639052, 0, 0.864732, 0.502234, 0.739017, 0.338348, -0.582559, -10.2147, 8.02775, -9.31167)
+
+[node name="Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_yj1fw")
+
+[node name="TestArea" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0309844, 0, -4.03074)
+collision_mask = 32
+
+[node name="TestArea2" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.86968, 0, -3.84082)
+collision_mask = 32
+
+[node name="TestArea3" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8317, 0, -7.94309)
+collision_mask = 32
+
+[node name="TestArea4" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0689692, 0, -7.98107)
+collision_mask = 32
+
+[node name="MeetingArea" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.62573, 0, -0.175946)
+collision_mask = 32
+radius = 3.0
+
+[node name="HidingSpot" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0463, 0, -3.33861)
+collision_mask = 32
+radius = 3.0
+
+[node name="PathArea" parent="Path3D" instance=ExtResource("3_7y440")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.10186, 0, -5.93433)
+collision_mask = 32
+radius = 5.0
+
+[node name="PlayerPawn" parent="." instance=ExtResource("5_rjwi6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35879, 0, 8.50592)
+
+[node name="TestPlayerController" parent="PlayerPawn" instance=ExtResource("6_raowg")]
+
+[node name="Wall" parent="." instance=ExtResource("4_binus")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.74101, 0, 5.87769)
+
+[node name="Wall2" parent="." instance=ExtResource("4_binus")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 14.6602, -9.53674e-07, 1.3728)
+length = 10.0

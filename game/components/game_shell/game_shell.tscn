@@ -7,7 +7,7 @@
 
 [node name="GameShell" type="Node"]
 script = ExtResource("1_ixnqm")
-levels = Array[PackedScene]([ExtResource("2_bfky5"), ExtResource("3_8rar0")])
+levels = Array[PackedScene]([ExtResource("3_8rar0"), ExtResource("2_bfky5")])
 player_scene = ExtResource("4_kinb1")
 
 [node name="CurrentLevel" type="Node" parent="."]

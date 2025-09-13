@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://cj5rl4ymavxi3"]
+
+[ext_resource type="PackedScene" uid="uid://cc6i4eii4thwu" path="res://test_support/test_lab/test_lab.tscn" id="1_qn856"]
+[ext_resource type="PackedScene" uid="uid://v7jhkhim0lok" path="res://game/components/trigger_plate/trigger_plate.tscn" id="2_2gkye"]
+[ext_resource type="PackedScene" uid="uid://byosvo2hx7df8" path="res://game/components/player_pawn/player_pawn.tscn" id="3_qn856"]
+[ext_resource type="PackedScene" uid="uid://c8su35f66ctid" path="res://test_support/test_player_controller/test_player_controller.tscn" id="4_bsnrl"]
+[ext_resource type="PackedScene" uid="uid://ddb7l644pgjl3" path="res://test_support/test_indicator/test_indicator.tscn" id="5_2gkye"]
+
+[node name="TestTriggerPlate" type="Node3D"]
+
+[node name="TestLab" parent="." instance=ExtResource("1_qn856")]
+
+[node name="TriggerPlate" parent="." instance=ExtResource("2_2gkye")]
+
+[node name="PlayerPawn" parent="." instance=ExtResource("3_qn856")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0145948, 0, 4.48965)
+
+[node name="TestPlayerController" parent="PlayerPawn" instance=ExtResource("4_bsnrl")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.705282, 0.295651, -0.644335, 0, 0.908888, 0.41704, 0.708926, 0.294131, -0.641023, -3.05877, 2.29287, -1.78682)
+
+[node name="TestIndicator" parent="." instance=ExtResource("5_2gkye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22199, 0, 1.33643)
+
+[connection signal="pressed" from="TriggerPlate" to="TestIndicator" method="turn_on"]

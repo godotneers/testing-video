@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3ymwaoryxgyf"]
+
+[ext_resource type="PackedScene" uid="uid://bu0i0bw2bdi0v" path="res://game/levels/level2.tscn" id="1_g00mk"]
+[ext_resource type="PackedScene" uid="uid://cpqlgyyvht2q1" path="res://test_support/test_area/test_area.tscn" id="2_rhnnw"]
+
+[node name="TestLevel2" type="Node3D"]
+
+[node name="Level" parent="." instance=ExtResource("1_g00mk")]
+
+[node name="DoggoPickupPoint" parent="." instance=ExtResource("2_rhnnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2924, 0.207775, 2.32327)
+collision_mask = 32
+radius = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.937572, -0.210022, 0.277217, 0, 0.797079, 0.603875, -0.347791, 0.566177, -0.747319, 13.868, 12.8636, -20.5852)
+
+[node name="TriggerPoint" parent="." instance=ExtResource("2_rhnnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.52445, 0.3259, -0.184435)
+collision_mask = 32
+radius = 3.0
+
+[node name="ExitArea" parent="." instance=ExtResource("2_rhnnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.86596, 0, 12.9973)

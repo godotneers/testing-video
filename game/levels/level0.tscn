@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cs646v3ce3ae4"]
+[gd_scene load_steps=6 format=3 uid="uid://cs646v3ce3ae4"]
 
 [ext_resource type="PackedScene" uid="uid://weqb6fo3cslx" path="res://game/components/background/background.tscn" id="1_7n3mp"]
 [ext_resource type="PackedScene" uid="uid://blnqge37uf06w" path="res://game/components/player_2d/player_2d.tscn" id="2_7n3mp"]
 [ext_resource type="PackedScene" uid="uid://bhtq3ssctkgct" path="res://game/components/coin/coin.tscn" id="3_7n3mp"]
+[ext_resource type="PackedScene" uid="uid://d14j0n33m5md7" path="res://game/components/player_2d/player_controller_2d.tscn" id="3_u4htd"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_7n3mp"]
 vertices = PackedVector2Array(1910, 1070, 10, 1070, 10, 10, 1910, 10)
@@ -20,6 +21,8 @@ navigation_polygon = SubResource("NavigationPolygon_7n3mp")
 
 [node name="Player2D" parent="." instance=ExtResource("2_7n3mp")]
 position = Vector2(941, 552)
+
+[node name="PlayerController2D" parent="Player2D" instance=ExtResource("3_u4htd")]
 
 [node name="Coin" parent="." instance=ExtResource("3_7n3mp")]
 position = Vector2(344, 228)
